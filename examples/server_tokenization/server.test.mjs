@@ -13,6 +13,7 @@ test('accept both documented token response shapes', () => {
     token: { id: 'sandbox-token' }, transaction_id: 'example-id',
   }), { token: 'sandbox-token', transactionId: 'example-id' });
   assert.throws(() => normalizeTokenResponse({ token: {} }), CheckoutError);
+  assert.throws(() => normalizeTokenResponse({ success: false, token: 'test-token', transaction_id: 'id' }), CheckoutError);
   assert.throws(() => normalizeTokenResponse({ token: '', transaction_id: 'example-id' }), CheckoutError);
 });
 
@@ -56,6 +57,7 @@ test('sandbox adapter sends documented server-side parameters to sandbox only', 
     order_id: 'order-1', amount: '2500', currency: 'MAD' });
   assert.deepEqual(result, { token: 'test-token', transactionId: 'test-transaction' });
   assert.throws(() => createSandboxTokenizer({ privateKey: 'pri_LIVE_NOT_A_KEY' }), CheckoutError);
+  await assert.rejects(tokenize({ amount: 1.5, currency: 'MAD', orderId: 'order-1' }), { code: 'invalid_token_request' });
 });
 
 test('gateway errors fail closed with no raw payload or private key in error', async () => {
