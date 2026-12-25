@@ -123,7 +123,7 @@ _ `onPaymentSuccessWith3dsVerification` will be called if a payment was processe
 
 ###### **Notes while testing/developing:**
 
-- You may be willing to use [test cards](https://youcanpay.com/docs#testing_and_test_cards), right?with this package, you can use them directly via `YouCanPayCard` factories:
+- You may be willing to use [test cards](https://docs.youcan.shop/youcan-pay/yp-js/sandbox), right?with this package, you can use them directly via `YouCanPayCard` factories:
 
 ```dart
   YouCanPayCard.testingNo3dsSuccessCard();
