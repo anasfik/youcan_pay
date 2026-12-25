@@ -22,7 +22,7 @@ export function normalizeTokenResponse(json) {
   const token = typeof json?.token === 'string'
     ? json.token
     : json?.token?.id;
-  if (typeof token !== 'string' || !token.trim()
+  if (json?.success === false || typeof token !== 'string' || !token.trim()
       || typeof json?.transaction_id !== 'string'
       || !json.transaction_id.trim()) {
     throw new CheckoutError('invalid_gateway_response', 502);
@@ -38,6 +38,10 @@ export function createSandboxTokenizer({ privateKey, fetchImpl = globalThis.fetc
     throw new CheckoutError('sandbox_private_key_required');
   }
   return async ({ amount, currency, orderId }) => {
+    if (!Number.isSafeInteger(amount) || amount <= 0 || typeof currency !== 'string'
+        || !/^[A-Z]{3}$/.test(currency) || typeof orderId !== 'string' || !orderId.trim()) {
+      throw new CheckoutError('invalid_token_request');
+    }
     const body = new FormData();
     for (const [key, value] of Object.entries({
       pri_key: privateKey, order_id: orderId, amount, currency,
