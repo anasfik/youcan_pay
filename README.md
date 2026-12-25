@@ -1,15 +1,19 @@
 # YouCan Pay Dart SDK
 
-This is Dart/Flutter SDK for [YouCan Pay APIs](https://youcanpay.com/docs/api), which helps you to communicate with YouCan Pay in your Dart/Flutter project easily, and make your life more easier.
+This is Dart/Flutter SDK for [YouCan Pay APIs](https://docs.youcan.shop/youcan-pay/introduction), which helps you to communicate with YouCan Pay in your Dart/Flutter project easily, and make your life more easier.
+
+> **Community SDK (not an official YouCan SDK).** This package documents the original 1.x API surface. Some examples reflect the older payment and account APIs; do not assume parity with the current v2 API. For new integrations, follow [the current YouCan Pay documentation](https://docs.youcan.shop/youcan-pay/introduction), and start with the [server-side tokenization example](examples/server_tokenization/README.md).
+>
+> Merchant private keys belong on your backend, never in Flutter/mobile/browser code. Use the provider-supported payment form and verify transactions on your backend before fulfilling orders. The example uses a local mock by default and does not charge a card.
 
 ## Key features
 
 - Easy to use methods that reflects the API endpoints based on it's documentation.
 - Developer friendly, you will feel at home working with this package.
-- Supports all the API endpoints.
+- Implements the historical payment and account operations listed below; current API coverage is not verified.
 - Configure once, use everywhere.
 
-### Code progress (100)
+### Historical 1.x API coverage (not a v2 compatibility claim)
 
 - [x] [Payment](#payment)
 - [x] [Account](#account)
@@ -21,7 +25,7 @@ This is Dart/Flutter SDK for [YouCan Pay APIs](https://youcanpay.com/docs/api), 
 - [x] [Deposit](#deposit)
 - [x] Fully standalone Flutter integration
 
-### Test progress (100 - x%)
+### Historical 1.x test checklist (current gateway compatibility unverified)
 
 - [x] [Payment](#payment)
 - [x] [Account](#account)
@@ -79,7 +83,7 @@ RegisterResponse registerResponse = await YouCanPay.instance.account.register(
   YouCanPay.instance.flutter;
 ```
 
-Which provides an opinionated standalone payment integration for flutter, which is fully configurable and ready to use, this is an example of processing a payment:
+The original 1.x integration exposed a client-side card flow (historical example below). For new payment integrations, use the [documented provider payment form](https://docs.youcan.shop/youcan-pay/yp-js/getting-started) with a server-generated token; this legacy flow has not been validated against the current API.
 
 ```dart
  YouCanPay.instance.flutter.processPay(
@@ -119,7 +123,7 @@ _ `onPaymentSuccessWith3dsVerification` will be called if a payment was processe
 
 ###### **Notes while testing/developing:**
 
-- You may be willing to use [test cards](https://youcanpay.com/docs#testing_and_test_cards), right?with this package, you can use them directly via `YouCanPayCard` factories:
+- You may be willing to use [test cards](https://docs.youcan.shop/youcan-pay/yp-js/sandbox), right?with this package, you can use them directly via `YouCanPayCard` factories:
 
 ```dart
   YouCanPayCard.testingNo3dsSuccessCard();
@@ -204,12 +208,12 @@ It is up to your case to handle the error as you want. as a bonus, you can also 
 
 #### Tokenize Payment
 
-You can tokenize a new payment by using the `tokenize` method.
+This historical method accepts a merchant private key. Call tokenization only on a trusted server, never from Flutter/mobile/browser code. The new [backend example](examples/server_tokenization/README.md) uses the current documented endpoint without the Flutter runtime dependency.
 
 ```dart
   TokenizeResponse response = await YouCanPay.instance.payments.tokenize(
       amount: 150000,
-      priKey: "pri_sandbox_9f410153-b941-47f5-9154-c1981",
+      priKey: "YOUR_SANDBOX_PRIVATE_KEY_ON_SERVER_ONLY",
       currency: "MAD",
       orderId: "orderId",
     );
